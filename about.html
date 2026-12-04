@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - MY POCKET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/mypocket.png">
+</head>
+
+<body class="p-6">
+
+    <!-- Navigation -->
+   <nav class="grid grid-cols-3 items-center px-6 py-4 max-w-7xl mx-auto border-b border-white/10 relative">
+        
+       
+        <div class="font-bold text-xl sm:text-2xl md:text-3xl tracking-wide flex items-end gap-2">
+           <img src="img/mypocket.png" alt="Logo" width="50" class="relative top-2">
+           <span class="text-white">My</span>
+           <span class="text-[#fb923c]">Pocket</span>
+        </div>
+      
+
+        <div class="hidden md:flex gap-10 text-[13px] font-medium text-gray-300 justify-self-center">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <a href="home.html" class="nav-hover">Home</a>
+            <a href="about.html" class="nav-hover">About</a>
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+
+        <div class="justify-self-end md:hidden text-white text-2xl cursor-pointer" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-[#1a0f0b] flex flex-col items-center gap-3 py-3 text-orange-400 md:hidden rounded-xl ring-orange-500 ring-2 z-50">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="home.html" class="nav-hover">Home</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="about.html" class="nav-hover">About</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+    </nav>
+
+
+
+    <div class="max-w-7xl mx-auto space-y-10">
+
+        <!-- HEADER -->
+        <div class="text-center mb-12 mt-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 tracking-tight">
+                About MY POCKET</span>
+            </h1>
+        </div>
+
+        <!-- about cara -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mx-4 md:mx-9">
+
+            <div class="glass p-6 text-center hover-card ">
+                <img src="img/hand.png" class="w-20 h-20 mx-auto mb-4" />
+
+                <h3 class="text-lg ">MY POCKET means saying goodbye to complexity and confusion.
+                    The MY POCKET online accounting software manages your financial affairs with utmost simplicity.
+                    The ease and convenience of working with MY POCKET, regardless of your level of expertise in finance
+                    or accounting, will give you the feeling of being a senior financial manager.</h3>
+            </div>
+
+            <div class="glass p-6 text-center hover-card ">
+                <img src="img/car.png" class="w-20 h-20 mx-auto mb-4" />
+
+                <h3 class="text-lg ">MY POCKET means always high-speed and ready for work.
+                    MY POCKET’s online accounting software is very fast and accurate, and it’s always with your business
+                    so you can attend to your financial affairs in the shortest possible time. MY POCKET, in the blink
+                    of an eye, register your complex documents or generate your financial reports.</h3>
+            </div>
+
+            <div class="glass p-6 text-center hover-card ">
+                <img src="img/power.png" class="w-20 h-20 mx-auto mb-4" />
+
+                <h3 class="text-lg ">MY POCKET means always powerful and invincible.
+                    MY POCKET’s online accounting software is a capable solution to escape confusion amidst financial
+                    and accounting numbers and data. With MY POCKET, you are equipped with a toolbox containing the most
+                    powerful and best accounting tools, so you will no longer have any worries about your financial
+                    affairs.</h3>
+            </div>
+
+            <div class="glass p-6 text-center hover-card ">
+                <img src="img/wallet.png" class="w-20 h-20 mx-auto mb-4" />
+
+                <h3 class="text-lg ">MY POCKET means maximum efficiency with the no cost.
+                    MY POCKET’s online accounting software is the golden point where reasonable price meets the maximum
+                    features and efficiency of accounting software. With MY POCKET, you will have a unique combination
+                    of various and affordable prices along with the most diverse and efficient features of cloud
+                    accounting software, all in one place.</h3>
+            </div>
+
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 px-4 md:px-9">
+
+            <div class="glass p-8 flex flex-col justify-center hover-card ">
+                <h2 class="text-2xl font-bold title-orange mb-4">
+                    Our Mission
+                </h2>
+                <p class="text-gray-300 leading-relaxed">
+                    At MY POCKET, our mission is to simplify financial management for businesses of all
+                    sizes. We strive to transform complex accounting data into clear, actionable insights, empowering
+                    you to make smarter decisions with confidence.
+
+                    By combining expert financial knowledge with cutting-edge technology, we aim to:
+
+                    Ensure Compliance: Keep your business safe and compliant with the latest tax and financial
+                    regulations.
+
+                    Drive Efficiency: Automate routine tasks so you can focus on growing your business.
+
+                    Provide Clarity: Offer transparent reporting that gives you a complete picture of your financial
+                    health.
+
+                    We are dedicated to being your trusted partner in building a secure and prosperous financial future.
+                </p>
+            </div>
+
+            <div class="glass p-3 hover-card">
+                <div class="aspect-video rounded-xl overflow-hidden bg-black">
+                    <video class="w-full h-full" controls>
+                        <source src="video/Our Mission.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+            function toggleMenu() {
+                const menu = document.getElementById("mobileMenu");
+
+                if (menu.classList.contains("hidden")) {
+                    menu.classList.remove("hidden");
+                    menu.classList.add("flex");
+                } else {
+                    menu.classList.add("hidden");
+                    menu.classList.remove("flex");
+                }
+            }
+        </script>
+</body>
+
+</html>

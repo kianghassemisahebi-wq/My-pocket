@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/mypocket.png">
+    <title>Contact Us - MY POCKET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="p-6">
+    <!-- Navigation -->
+    <nav class="grid grid-cols-3 items-center px-6 py-4 max-w-7xl mx-auto border-b border-white/10 relative">
+        
+        <!-- فقط این بخش تغییر کرده -->
+        <div class="font-bold text-xl sm:text-2xl md:text-3xl tracking-wide flex items-end gap-2">
+           <img src="img/mypocket.png" alt="Logo" width="50" class="relative top-2">
+           <span class="text-white">My</span>
+           <span class="text-[#fb923c]">Pocket</span>
+        </div>
+        <!-- تا اینجا — بقیه دست نخورده -->
+
+        <div class="hidden md:flex gap-10 text-[13px] font-medium text-gray-300 justify-self-center">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <a href="home.html" class="nav-hover">Home</a>
+            <a href="about.html" class="nav-hover">About</a>
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+
+        <div class="justify-self-end md:hidden text-white text-2xl cursor-pointer" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-[#1a0f0b] flex flex-col items-center gap-3 py-3 text-orange-400 md:hidden rounded-xl ring-orange-500 ring-2 z-50">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="home.html" class="nav-hover">Home</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="about.html" class="nav-hover">About</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-9 mt-4 pb-20"> <!-- Added pb-20 to prevent footer overlap -->
+        <!-- Page Title -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2 tracking-tight">CONTACT US</h1>
+        </div>
+
+        <!-- Contact Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+            <!-- Send a Message Card -->
+            <div class="glass rounded-[30px] p-8 hover-card transition-all duration-300">
+                <h2 class="text-xl font-bold text-white mb-6">Send a Message</h2>
+
+                <form id="contact-form" class="space-y-4" method="post" action="php/mail.php">
+
+                    <!-- Name -->
+                    <div>
+                        <input type="text" name="name" id="name" placeholder="Name"
+                            class="bg-[#3a2314] text-gray-300 w-full px-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <p id="error-name" class="hidden text-red-400 text-xs mt-1">Name is required.</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div>
+                        <input type="email" name="email" id="email" placeholder="Email"
+                            class="bg-[#3a2314] text-gray-300 w-full px-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <p id="error-email-empty" class="hidden text-red-400 text-xs mt-1">Email is required.</p>
+                        <p id="error-email-invalid" class="hidden text-red-400 text-xs mt-1">Invalid email address.</p>
+                    </div>
+
+                    <!-- Message -->
+                    <div>
+                        <textarea name="note" id="note" placeholder="Message" rows="4"
+                            class="w-full bg-[#3a2314] text-gray-300 px-4 py-3 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+                        <p id="error-note" class="hidden text-red-400 text-xs mt-1">Message cannot be empty.</p>
+                    </div>
+
+                   
+
+                    <!-- Submit Button -->
+                    <button type="submit"
+                        class="w-full bg-amber-400 hover:bg-amber-500 text-black font-bold py-3 rounded-lg transition-all duration-300">
+                        Send Message
+                    </button>
+
+                    <!-- Loader -->
+                    <div id="loader" class="hidden text-center text-amber-400 mt-2">
+                        <i class="fas fa-sync fa-spin"></i>
+                    </div>
+
+                    <!-- Main success/error -->
+                    <div class="text-center text-sm mt-3">
+                        <div id="success" class="hidden text-green-400"><i class="far fa-check-circle"></i> Message sent
+                            successfully.</div>
+                        <div id="error" class="hidden text-red-400"><i class="far fa-times-circle"></i> Unable to send
+                            message.</div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Our Location Card -->
+            <div class="glass rounded-[30px] p-8 hover-card transition-all duration-300">
+                <h2 class="text-xl font-bold text-white mb-6">Our Location</h2>
+                <div class="rounded-xl overflow-hidden">
+                   <iframe
+    src="https://maps.google.com/maps?q=35.7023,51.3519&z=16&output=embed"
+    width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+</iframe>
+                </div>
+            </div>
+
+            <!-- Contact Details Card -->
+            <div class="glass rounded-[30px] p-8 hover-card transition-all duration-300">
+                <h2 class="text-xl font-bold text-white mb-6">Contact Details</h2>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-[#3a2314] rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Email</p>
+                            <p class="text-white font-medium">mypocket2026@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-[#3a2314] rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Address</p>
+                            <p class="text-white font-medium">Tehran, Iran</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 bg-[#3a2314] rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-5 h-5 " fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                                </path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-gray-400 text-sm mb-1">Phone</p>
+                            <p class="text-white font-medium">+98 994 255 3374</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="social-dock"
+        class="fixed bottom-3 left-1/2 -translate-x-1/2 flex flex-row flex-nowrap items-center justify-center gap-3 bg-[#3a2314]/80 backdrop-blur-xl px-4 py-3 rounded-2xl shadow-xl border border-amber-400/20 z-50 transition-all duration-300">
+
+        <!-- Item -->
+        <a href="https://t.me/+989942553374" target="_blank" class="dock-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" class="dock-icon" />
+        </a>
+
+        <a href="https://wa.me/989942553374" target="_blank" class="dock-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" class="dock-icon" />
+        </a>
+
+        <a href="https://www.instagram.com/Mypocket_official2026/" target="_blank" class="dock-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="dock-icon" />
+        </a>
+
+        <a href="mailto:mypocket2026@gmail.com" class="dock-item">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="dock-icon" />
+        </a>
+    </div>
+
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+
+            if (menu.classList.contains("hidden")) {
+                menu.classList.remove("hidden");
+                menu.classList.add("flex");
+            } else {
+                menu.classList.add("hidden");
+                menu.classList.remove("flex");
+            }
+        }
+
+        let lastScroll = 0;
+        const dock = document.getElementById('social-dock');
+
+        window.addEventListener('scroll', function () {
+            let currentScroll = window.scrollY;
+
+            if (currentScroll > lastScroll) {
+                // scrolling down → hide
+                dock.style.opacity = "0";
+                dock.style.transform = "translate(-50%, 20px)";
+            } else {
+                // scrolling up → show
+                dock.style.opacity = "1";
+                dock.style.transform = "translate(-50%, 0)";
+            }
+
+            lastScroll = currentScroll;
+        });
+
+        const form = document.getElementById('contact-form');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // inputs
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const note = document.getElementById('note');
+
+            // errors
+            const errName = document.getElementById('error-name');
+            const errEmailEmpty = document.getElementById('error-email-empty');
+            const errEmailInvalid = document.getElementById('error-email-invalid');
+            const errNote = document.getElementById('error-note');
+
+            const loader = document.getElementById('loader');
+            const successBox = document.getElementById('success');
+            const errorBox = document.getElementById('error');
+
+            // hide all errors first
+            errName.classList.add('hidden');
+            errEmailEmpty.classList.add('hidden');
+            errEmailInvalid.classList.add('hidden');
+            errNote.classList.add('hidden');
+            successBox.classList.add('hidden');
+            errorBox.classList.add('hidden');
+
+            let hasError = false;
+
+            // name validation
+            if (name.value.trim() === "") {
+                errName.classList.remove('hidden');
+                hasError = true;
+            }
+
+            // email validation
+            if (email.value.trim() === "") {
+                errEmailEmpty.classList.remove('hidden');
+                hasError = true;
+            } else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+                errEmailInvalid.classList.remove('hidden');
+                hasError = true;
+            }
+
+            // message validation
+            if (note.value.trim() === "") {
+                errNote.classList.remove('hidden');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            loader.classList.remove('hidden');
+
+            // submit with AJAX
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch('php/mail.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                loader.classList.add('hidden');
+
+                if (response.ok) {
+                    successBox.classList.remove('hidden');
+                    form.reset();
+                } else {
+                    errorBox.classList.remove('hidden');
+                }
+            } catch {
+                loader.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

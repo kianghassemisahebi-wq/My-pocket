@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MY POCKET</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/png" href="img/mypocket.png">
+</head>
+
+<body class="p-6">
+
+    <!-- Navigation -->
+   <nav class="grid grid-cols-3 items-center px-6 py-4 max-w-7xl mx-auto border-b border-white/10 relative">
+        
+        <!-- فقط این بخش تغییر کرده -->
+        <div class="font-bold text-xl sm:text-2xl md:text-3xl tracking-wide flex items-end gap-2">
+           <img src="img/mypocket.png" alt="Logo" width="50" class="relative top-2">
+           <span class="text-white">My</span>
+           <span class="text-[#fb923c]">Pocket</span>
+        </div>
+        <!-- تا اینجا — بقیه دست نخورده -->
+
+        <div class="hidden md:flex gap-10 text-[13px] font-medium text-gray-300 justify-self-center">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <a href="home.html" class="nav-hover">Home</a>
+            <a href="about.html" class="nav-hover">About</a>
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+
+        <div class="justify-self-end md:hidden text-white text-2xl cursor-pointer" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-[#1a0f0b] flex flex-col items-center gap-3 py-3 text-orange-400 md:hidden rounded-xl ring-orange-500 ring-2 z-50">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="home.html" class="nav-hover">Home</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="about.html" class="nav-hover">About</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+    </nav>
+
+
+
+    <main class="max-w-7xl mx-auto px-4 md:px-4 mt-4">
+        <section
+            class="glass rounded-[40px] p-16 md:p-24 text-center flex flex-col items-center justify-center min-h-[450px] hover-card">
+            <h1 class="text-4xl md:text-6xl font-bold text-accent mb-4 tracking-tight ">
+                Smartly track your income and expenses with mypocket
+                <br>Income and Expenses
+            </h1>
+            <p class="text-gray-300 max-w-xl mb-10 text-[15px] leading-relaxed ">
+                Organize, analyze, and manage your finances effortlessly<br>with real-time insights and intelligent
+                tools.
+            </p>
+        </section>
+
+        <section class="mt-16 pb-20">
+            <h2 class="text-2xl font-semibold mb-8 text-accent text-center ">Key Features</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass p-8 rounded-[30px] hover-card">
+                    <h3 class="text-lg font-bold mb-3 text-accent ">Easy Budgeting</h3>
+                    <p class="text-gray-400 text-[13px] leading-relaxed ">Create custom budgets, set limits, and track
+                        your progress in real-time to achieve your goals.</p>
+                </div>
+
+                <div class="glass p-8 rounded-[30px] hover-card">
+                    <h3 class="text-lg font-bold mb-3 text-accent ">Track Transactions</h3>
+                    <p class="text-gray-400 text-[13px] leading-relaxed ">Automatically categorise and view all your
+                        transactions from multiple accounts in one place.</p>
+                </div>
+
+                <div class="glass p-8 rounded-[30px] hover-card">
+                    <h3 class="text-lg font-bold mb-3 text-accent ">Visual Charts</h3>
+                    <p class="text-gray-400 text-[13px] leading-relaxed ">Understand your spending habits with clear,
+                        interactive data visualizations and reports.</p>
+                </div>
+
+                <div class="glass p-8 rounded-[30px] hover-card">
+                    <h3 class="text-lg font-bold mb-3 text-accent ">Secure Data</h3>
+                    <p class="text-gray-400 text-[13px] leading-relaxed ">Bank-level security and encryption to keep
+                        your
+                        financial data safe, private, and protected.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
+            <div class="glass p-4 hover-card">
+                <h3 class="text-lg font-semibold mb-3 text-accent">
+                    Simple & Intuitive Interface
+                </h3>
+                <p class="text-sm text-muted-foreground mb-3">
+                    Experience a clean, user-friendly design that makes managing your finances effortless.
+                    No complexity, no confusion — just smooth and intuitive navigation.
+                </p>
+                <div class="aspect-video rounded-xl overflow-hidden bg-black">
+                    <video class="w-full h-full" controls>
+                        <source src="video/Simple & Intuitive Interface.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+
+            <div class="glass p-4 hover-card">
+                <h3 class="text-lg font-semibold mb-3 text-accent">
+                    Reliable 24/7 Customer Support
+                </h3>
+                <p class="text-sm text-muted-foreground mb-3">
+                    Our dedicated support team is always here to help.
+                    Get fast responses, clear guidance, and the assistance you need — whenever you need it.
+                </p>
+                <div class="aspect-video rounded-xl overflow-hidden bg-black">
+                    <video class="w-full h-full" controls>
+                        <source src="video/Support.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="text-2xl font-semibold mb-10 text-accent text-center mt-10">Why Choose Us</h2>
+        <div class="glass p-10 hover-card">
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap gap-4 mb-14">
+                <button class="tab-btn active px-5 py-2 rounded-lg" onclick="changeTab(0,this)">Anytime &
+                    Anywhere</button>
+                <button class="tab-btn px-5 py-2 rounded-lg" onclick="changeTab(1,this)">Accessible on any smart
+                    device</button>
+                <button class="tab-btn px-5 py-2 rounded-lg" onclick="changeTab(2,this)">Data Security</button>
+                <button class="tab-btn px-5 py-2 rounded-lg" onclick="changeTab(3,this)">Very Simple to Use</button>
+                <button class="tab-btn px-5 py-2 rounded-lg" onclick="changeTab(4,this)">Free Support</button>
+                <button class="tab-btn px-5 py-2 rounded-lg" onclick="changeTab(5,this)">AI Assistant</button>
+
+
+
+            </div>
+
+            <!-- Dynamic Content -->
+            <div id="tabContent" class="transition-all duration-300">
+                <h3 class="text-xl font-semibold mb-4 ">Anytime & Anywhere</h3>
+                <p class="text-gray-400 ">
+                    With My Pocket, managing your finances becomes simpler and smarter.
+
+                    In a clean and user‑friendly environment, you can record, view, and better manage your expenses and
+                    financial information.
+
+                    My Pocket helps you gain a clearer view of your spending and take greater control of your financial
+                    situation.
+                </p>
+            </div>
+
+        </div>
+
+        </div>
+
+
+    </main>
+
+    <script>
+        const data = [
+            {
+                title: "Anytime & Anywhere",
+                desc: "With My Pocket, managing your finances becomes simpler and smarter In a clean and user‑friendly environment, you can record, view, and better manage your expenses and financial information.My Pocket helps you gain a clearer view of your spending and take greater control of your financial situation."
+            },
+            {
+                title: "Accessible on any smart device",
+                desc: "With My Pocket, you’re not limited to any specific device.Whether you’re using a smartphone, tablet, or laptop, you can easily record, view, and manage your financial information.My Pocket is designed to give you a smooth and simple financial management experience on any smart device, wherever you are."
+            },
+            {
+                title: "Data Security",
+                desc: "Your data security is our top priority in My Pocket.All information is carefully protected to ensure that no unauthorized access is possible.With secure handling and structured storage, you can trust that your financial information is always kept safe."
+            },
+            {
+                title: "Very Simple to Use",
+                desc: "My Pocket is designed to be incredibly simple to use.Every section is clear, intuitive, and free of unnecessary complexity, so you can manage your finances without any learning curve.From recording transactions to viewing reports, everything happens with just a few easy taps.This clean and simple experience makes everyday financial management faster, more enjoyable, and accessible for everyone."
+            },
+            {
+                title: "Free Support",
+                desc: "With My Pocket, you’re never on your own.We offer completely free support whenever you need guidance, answers, or assistance.Our goal is to ensure your experience is always smooth, reliable, and problem‑free."
+            },
+            {
+                title: "AI Assistant",
+                desc: "My Pocket comes with an intelligent AI assistant that you can talk to directly.It helps you record transactions faster, answers your financial questions, and guides you toward better money management.The interaction is simple, natural, and precise—giving you a smart companion whenever you need it."
+            }
+        ];
+
+        function changeTab(index, btn) {
+
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            btn.classList.add('active');
+
+            const box = document.getElementById("tabContent");
+            box.style.opacity = 0;
+
+            setTimeout(() => {
+                box.innerHTML = `
+            <h3 class="text-xl font-semibold mb-3">${data[index].title}</h3>
+            <p class="text-gray-400">${data[index].desc}</p>
+        `;
+                box.style.opacity = 1;
+            }, 200);
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+
+            if (menu.classList.contains("hidden")) {
+                menu.classList.remove("hidden");
+                menu.classList.add("flex");
+            } else {
+                menu.classList.add("hidden");
+                menu.classList.remove("flex");
+            }
+        }
+    </script>
+
+</body>
+
+</html>

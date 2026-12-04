@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - MY POCKET</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/mypocket.png">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="p-6">
+
+    <!-- Navigation -->
+  <nav class="grid grid-cols-3 items-center px-6 py-4 max-w-7xl mx-auto border-b border-white/10 relative">
+        
+        <div class="font-bold text-xl sm:text-2xl md:text-3xl tracking-wide flex items-end gap-2">
+           <img src="img/mypocket.png" alt="Logo" width="50" class="relative top-2">
+           <span class="text-white">My</span>
+           <span class="text-[#fb923c]">Pocket</span>
+        </div>
+
+        <div class="hidden md:flex gap-10 text-[13px] font-medium text-gray-300 justify-self-center">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <a href="home.html" class="nav-hover">Home</a>
+            <a href="about.html" class="nav-hover">About</a>
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+
+        <div class="justify-self-end md:hidden text-white text-2xl cursor-pointer" onclick="toggleMenu()">
+            ☰
+        </div>
+
+        <div id="mobileMenu"
+            class="hidden absolute top-full left-0 w-full bg-[#1a0f0b] flex flex-col items-center gap-3 py-3 text-orange-400 md:hidden rounded-xl ring-orange-500 ring-2 z-50">
+            <a href="index.html" class="nav-hover text-amber-400">Dashboard</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="home.html" class="nav-hover">Home</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="about.html" class="nav-hover">About</a>
+            <hr class="w-[85%] border-0 border-t border-orange-500/70" />
+            <a href="contactus.html" class="nav-hover">Contact us</a>
+        </div>
+    </nav>
+
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 mt-5 px-4 md:px-9">
+        <div class="glass p-6 hover-card">
+            <p class="text-gray-400 text-sm mb-2">Total Balance</p>
+            <p class="text-3xl font-bold" id="totalBalance">$0</p>
+        </div>
+
+        <div class="glass p-6 hover-card">
+            <p class="text-gray-400 text-sm mb-2">Total Expenses</p>
+            <p class="text-3xl font-bold text-red-400" id="totalExpenses">$0</p>
+        </div>
+
+        <div class="glass p-6 hover-card">
+            <p class="text-gray-400 text-sm mb-2">Total Income</p>
+            <p class="text-3xl font-bold text-green-400" id="totalIncome">$0</p>
+        </div>
+
+        <div class="glass p-6 hover-card">
+            <p class="text-gray-400 text-sm mb-2">Days Remaining</p>
+            <p class="text-3xl font-bold" id="daysRemaining">-</p>
+        </div>
+    </div>
+
+    <!-- Transactions -->
+    <div class="glass p-4 md:p-6 mb-8 hover-card mx-4 md:mx-9">
+
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+
+            <h2 class="text-xl font-semibold">Recent Transactions</h2>
+
+            <div class="flex flex-wrap gap-3">
+
+                <button id="addTransactionBtn" onclick="openAddModal()"
+                    class="bg-[#fb923c] px-5 py-2 rounded-lg hover:bg-[#ea8030] transition">
+                    + Add Transaction
+                </button>
+
+                <button id="selectBtn" onclick="enterSelectionMode()"
+                    class="bg-[#fb923c] px-5 py-2 rounded-lg hover:bg-[#ea8030] transition">
+                    Select
+                </button>
+
+                <button id="selectAllBtn" onclick="toggleSelectAll()"
+                    class="hidden bg-[#fb923c] px-5 py-2 rounded-lg hover:bg-[#ea8030] transition">
+                    Select All
+                </button>
+
+                <button id="deleteSelectedBtn" onclick="deleteSelected()"
+                    class="hidden bg-[#FF4D4F] px-5 py-2 rounded-lg hover:bg-[#e63b3d] transition">
+                    Delete Selected
+                </button>
+
+                <button id="cancelSelectionBtn" onclick="exitSelectionMode()"
+                    class="hidden bg-white/10 px-5 py-2 rounded-lg hover:bg-white/20 transition">
+                    Cancel
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+            <input type="text" id="searchTitle" placeholder="Search by title..." oninput="filterTransactions()"
+                class="bg-white/10 px-4 py-2 rounded-lg border border-white/20 w-full">
+
+            <select id="filterCategory" onchange="filterTransactions()"
+                class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                <option value="" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]">All Categories</option>
+            </select>
+
+            <input type="number" id="filterMinAmount" placeholder="Min amount" oninput="filterTransactions()"
+                class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+
+            <input type="number" id="filterMaxAmount" placeholder="Max amount" oninput="filterTransactions()"
+                class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+        </div>
+
+        <!-- Transaction List -->
+        <div id="transactionList" class="space-y-2"></div>
+    </div>
+
+    <!-- Add/Edit Transaction Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="glass p-8 max-w-md w-full mx-4">
+            <h2 class="text-2xl font-bold mb-6" id="modalTitle">Add Transaction</h2>
+            <form onsubmit="saveTransaction(event)">
+                <div class="mb-4">
+                    <label class="block text-sm mb-2">Title</label>
+                    <input type="text" id="txTitle" required
+                        class="w-full bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm mb-2">Amount</label>
+                    <div class="flex gap-2">
+                        <input type="number" id="txAmount" required step="0.01"
+                            class="flex-1 bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                        <button type="button" onclick="openCalculator()"
+                            class="bg-[#fb923c] px-4 py-2 rounded-lg hover:bg-[#ea8030]">
+                            <i class="fa-solid fa-calculator"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm mb-2">Type</label>
+                    <select id="txType" required class="w-full bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                        <option value="expense" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]">Expense</option>
+                        <option value="income" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]">Income</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm mb-2">Category</label>
+                    <input type="text" id="txCategory" required list="categoryList"
+                        class="w-full bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                    <datalist id="categoryList"></datalist>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm mb-2">Date</label>
+                    <input type="date" id="txDate" required
+                        class="w-full bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-[#fb923c] py-2 rounded-lg hover:bg-[#ea8030]">
+                        Save
+                    </button>
+                    <button type="button" onclick="closeTransactionModal()"
+                        class="flex-1 bg-white/10 py-2 rounded-lg hover:bg-white/20">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Calculator Modal -->
+    <div id="calculatorModal" class="modal">
+        <div class="glass p-6 max-w-xs w-full mx-4">
+            <h2 class="text-xl font-bold mb-4">Calculator</h2>
+            <input type="text" id="calcDisplay" readonly
+                class="w-full bg-white/10 px-4 py-3 rounded-lg border border-white/20 mb-4 text-right text-xl">
+
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="appendCalc('7')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">7</button>
+                <button onclick="appendCalc('8')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">8</button>
+                <button onclick="appendCalc('9')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">9</button>
+                <button onclick="appendCalc('/')" class="bg-[#fb923c] py-3 rounded-lg hover:bg-[#ea8030]">÷</button>
+
+                <button onclick="appendCalc('4')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">4</button>
+                <button onclick="appendCalc('5')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">5</button>
+                <button onclick="appendCalc('6')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">6</button>
+                <button onclick="appendCalc('*')" class="bg-[#fb923c] py-3 rounded-lg hover:bg-[#ea8030]">×</button>
+
+                <button onclick="appendCalc('1')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">1</button>
+                <button onclick="appendCalc('2')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">2</button>
+                <button onclick="appendCalc('3')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">3</button>
+                <button onclick="appendCalc('-')" class="bg-[#fb923c] py-3 rounded-lg hover:bg-[#ea8030]">-</button>
+
+                <button onclick="appendCalc('0')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">0</button>
+                <button onclick="appendCalc('.')" class="bg-white/10 py-3 rounded-lg hover:bg-white/20">.</button>
+                <button onclick="calculateResult()" class="bg-green-500 py-3 rounded-lg hover:bg-green-600">=</button>
+                <button onclick="appendCalc('+')" class="bg-[#fb923c] py-3 rounded-lg hover:bg-[#ea8030]">+</button>
+
+                <button onclick="clearCalc()"
+                    class="col-span-2 bg-red-500 py-3 rounded-lg hover:bg-red-600">Clear</button>
+                <button onclick="closeCalculator()"
+                    class="col-span-2 bg-white/10 py-3 rounded-lg hover:bg-white/20">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Day Modal -->
+    <div id="calendarDayModal" class="modal">
+        <div class="glass p-4 md:p-6 mb-8 hover-card mx-4 md:mx-9">
+            <h2 class="text-xl font-bold mb-4" id="dayModalTitle">Day Options</h2>
+            <div class="space-y-4">
+                <button onclick="saveAsTarget()" class="w-full bg-[#fb923c] py-3 rounded-lg hover:bg-[#ea8030]">
+                    Save as Target Date
+                </button>
+
+                <div>
+                    <label class="block text-sm mb-2">Add Note</label>
+                    <textarea id="dayNote" rows="3"
+                        class="w-full bg-white/10 px-4 py-2 rounded-lg border border-white/20"></textarea>
+                </div>
+
+                <div class="flex gap-4">
+                    <button onclick="saveDayNote()" class="flex-1 bg-green-500 py-2 rounded-lg hover:bg-green-600">
+                        Save Note
+                    </button>
+                    <button onclick="closeCalendarDayModal()"
+                        class="flex-1 bg-white/10 py-2 rounded-lg hover:bg-white/20">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Button -->
+    <button id="chatBtn"
+        class="fixed bottom-5 left-5 bg-yellow-950 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:bg-[#fb923c] transition-all duration-300 z-50"
+        style="border: 2px solid #4f2503;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-[#fb923c] hover:text-black transition" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.897 9.897 0 01-4-.8l-4 1 1.1-3.7A7.994 7.994 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+    </button>
+
+    <!-- Chart and Calendar -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6 mx-4 md:mx-9">
+        <!-- Chart -->
+        <div class="glass p-6 lg:col-span-2 hover-card">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-semibold">Financial Overview</h2>
+                <select id="chartPeriod" onchange="updateChart()"
+                    class="bg-white/10 px-4 py-2 rounded-lg border border-white/20">
+                    <option value="daily" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]">Daily</option>
+                    <option value="monthly" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]" selected>Monthly</option>
+                    <option value="yearly" class="bg-[#1a0f0b] text-orange-400 checked:bg-[#2d1b14]">Yearly</option>
+                </select>
+            </div>
+            <canvas id="financeChart"></canvas>
+        </div>
+
+        <!-- Calendar -->
+        <div class="glass p-6 hover-card">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="changeMonth(-1)" class="text-2xl hover:text-[#fb923c]">‹</button>
+                <h2 class="text-lg font-semibold" id="calendarMonth">January 2026</h2>
+                <button onclick="changeMonth(1)" class="text-2xl hover:text-[#fb923c]">›</button>
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 text-center text-sm mb-2">
+                <div class="text-gray-400">Sun</div>
+                <div class="text-gray-400">Mon</div>
+                <div class="text-gray-400">Tue</div>
+                <div class="text-gray-400">Wed</div>
+                <div class="text-gray-400">Thu</div>
+                <div class="text-gray-400">Fri</div>
+                <div class="text-gray-400">Sat</div>
+            </div>
+
+            <div id="calendarDays" class="grid grid-cols-7 gap-2 text-sm"></div>
+        </div>
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chatBox"
+        class="hidden fixed bottom-28 left-4 w-80 md:w-96 h-[28rem] bg-[#1f120d] border border-[#d47b32] rounded-xl shadow-2xl flex flex-col z-50 slide-up">
+        <div class="p-3 bg-[#d47b32] text-[#ffffff] font-bold rounded-t-xl">
+            AI Financial Advisor
+        </div>
+
+        <div id="messages" class="flex-1 overflow-y-auto p-3 text-white space-y-2 text-sm"></div>
+
+        <div class="p-3 border-t border-[#fb923c] flex">
+            <input id="userInput" type="text" placeholder="Ask your financial question..."
+                class="flex-1 p-2 rounded bg-[#31210b] text-[ffffff] outline-none">
+            <button id="sendBtn"
+                class="ml-2 bg-[#fb923c] text-[#ffffff] px-4 py-2 rounded hover:bg-black-100 transition">
+                Send
+            </button>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script>
+        const chatBtn = document.getElementById("chatBtn");
+        const chatBox = document.getElementById("chatBox");
+        const sendBtn = document.getElementById("sendBtn");
+        const userInput = document.getElementById("userInput");
+        const messages = document.getElementById("messages");
+
+        // Toggle Chat Window
+        chatBtn.onclick = () => {
+            if (chatBox.classList.contains("hidden")) {
+                chatBox.classList.remove("hidden");
+                chatBox.classList.add("fade-in");
+            } else {
+                chatBox.classList.add("hidden");
+            }
+        };
+
+        // Send message
+        sendBtn.onclick = () => sendMessage();
+        userInput.addEventListener("keypress", e => {
+            if (e.key === "Enter") sendMessage();
+        });
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            messages.innerHTML += `
+                <div class="text-right">
+                    <span class="bg-[#fb923c] text-white px-2 py-1 rounded-lg inline-block mb-1">${text}</span>
+                </div>
+            `;
+
+            userInput.value = "";
+
+            const loaderId = "loader" + Date.now();
+            messages.innerHTML += `
+                <div id="${loaderId}" class="text-left">
+                    <span class="bg-[#573a13] text-white px-2 py-1 rounded-lg inline-block mb-1">
+                        Thinking...
+                    </span>
+                </div>
+            `;
+
+            messages.scrollTop = messages.scrollHeight;
+
+            try {
+                const response = await fetch("php/chat.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await response.json();
+                document.getElementById(loaderId).remove();
+
+                const aiReply = data.choices[0].message.content;
+
+                messages.innerHTML += `
+                    <div class="text-left">
+                        <span class="bg-[#573a13] text-yellow-400 px-2 py-1 rounded-lg inline-block mb-1">
+                            ${aiReply}
+                        </span>
+                    </div>
+                `;
+
+                messages.scrollTop = messages.scrollHeight;
+            } catch (err) {
+                document.getElementById(loaderId).remove();
+
+                messages.innerHTML += `
+                    <div class="text-left">
+                        <span class="bg-red-600 text-white px-2 py-1 rounded-lg inline-block mb-1">
+                            Connection error
+                        </span>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleMenu() {
+            const menu = document.getElementById("mobileMenu");
+
+            if (menu.classList.contains("hidden")) {
+                menu.classList.remove("hidden");
+                menu.classList.add("flex");
+            } else {
+                menu.classList.add("hidden");
+                menu.classList.remove("flex");
+            }
+        }
+    </script>
+
+    <script src="js/data.js"></script>
+    <script src="js/transactions.js"></script>
+    <script src="js/calendar.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/main.js"></script>
+    
+
+</body>
+
+</html>
